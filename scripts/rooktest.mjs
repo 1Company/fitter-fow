@@ -44,12 +44,30 @@ function robotsKlopt(html) {
   return indexeerbaar ? /\bindex\b/.test(meta) && !meta.includes("noindex") : meta.includes("noindex");
 }
 
+// Deelkaart voor WhatsApp, LinkedIn, X enz.: tags aanwezig en een afbeelding die echt laadt en klein genoeg is.
+const MAX_BEELD = 300 * 1024; // WhatsApp toont grotere afbeeldingen niet altijd
+async function deelkaart(html) {
+  const og = (p) => html.match(new RegExp(`<meta property="og:${p}" content="([^"]*)"`))?.[1];
+  const twitter = html.match(/<meta name="twitter:card" content="([^"]*)"/)?.[1];
+  const beeld = og("image") ? ontsleutel(og("image")) : undefined;
+  controleer(Boolean(og("title") && og("description")), "og:title en og:description aanwezig");
+  controleer(twitter === "summary_large_image", "twitter:card is summary_large_image");
+  controleer(Boolean(beeld && /^https?:\/\//.test(beeld)), `og:image is een absoluut adres${beeld ? ` (${beeld.split("?")[0]})` : ""}`);
+  if (!beeld || !/^https?:\/\//.test(beeld)) return;
+  if (basis.startsWith("https://")) controleer(beeld.startsWith(basis + "/"), "og:image wijst naar deze site");
+  const r = await fetch(beeld);
+  const grootte = (await r.arrayBuffer()).byteLength;
+  controleer(r.ok && (r.headers.get("content-type") ?? "").startsWith("image/png"), `deelbeeld laadt als PNG (${r.status})`);
+  controleer(grootte > 0 && grootte < MAX_BEELD, `deelbeeld ${Math.round(grootte / 1024)} kB (onder ${MAX_BEELD / 1024} kB)`);
+}
+
 async function homepage() {
   console.log("Homepage");
   const { status, html } = await haal("/");
   controleer(status === 200, "geeft 200");
   controleer(hrefs(html).includes("/kennisbank"), "linkt naar /kennisbank");
   controleer(!hrefs(html).includes("#kennisbank"), "geen dode link #kennisbank meer");
+  await deelkaart(html);
 }
 
 async function overzicht() {
@@ -58,6 +76,7 @@ async function overzicht() {
   controleer(status === 200, "geeft 200");
   for (const s of slugs) controleer(hrefs(html).includes(`/kennisbank/${s}`), `linkt naar ${s}`);
   controleer(robotsKlopt(html), "robots-meta volgt SITE_INDEXABLE");
+  await deelkaart(html);
 }
 
 async function artikel(slug) {
@@ -71,6 +90,7 @@ async function artikel(slug) {
   controleer(h1.length > 0 && titel.includes(h1.slice(0, 20)), "titel bevat de kop van het artikel");
   controleer(robotsKlopt(html), "robots-meta volgt SITE_INDEXABLE");
   controleer(html.includes('"@type":"Article"'), "JSON-LD Article aanwezig");
+  await deelkaart(html);
 
   const nav = html.match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? "";
   controleer(nav !== "" && hrefs(nav).every((h) => !h.startsWith("#")), "menulinks wijzen naar /... en niet naar een anker op deze pagina");
@@ -111,6 +131,10 @@ async function overig() {
   }
   const robots = (await haal("/robots.txt")).html;
   controleer(indexeerbaar ? !/Disallow: \/\s*$/m.test(robots) : /Disallow: \/\s*$/m.test(robots), "robots.txt volgt SITE_INDEXABLE");
+  for (const bot of ["facebookexternalhit", "WhatsApp", "LinkedInBot", "Twitterbot"]) {
+    const groep = robots.split(/\n\s*\n/).find((g) => new RegExp(`^User-Agent: ${bot}$`, "mi").test(g)) ?? "";
+    controleer(indexeerbaar || /^Allow: \/\s*$/m.test(groep), `robots.txt laat ${bot} toe voor linkvoorbeelden`);
+  }
 }
 
 console.log(`Rooktest kennisbank tegen ${basis} (indexeerbaar verwacht: ${indexeerbaar})`);

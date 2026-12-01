@@ -16,7 +16,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${artikel.meta.titel} · Kennisbank FITTER.`,
     description: artikel.meta.beschrijving,
-    openGraph: { type: "article", title: artikel.meta.titel, description: artikel.meta.beschrijving, modifiedTime: artikel.meta.bijgewerkt, locale: "nl_NL" },
+    openGraph: {
+      type: "article",
+      siteName: "FITTER. op de Werkvloer",
+      locale: "nl_NL",
+      url: `/kennisbank/${artikel.meta.slug}`,
+      title: artikel.meta.titel,
+      description: artikel.meta.beschrijving,
+      modifiedTime: artikel.meta.bijgewerkt,
+    },
   };
 }
 

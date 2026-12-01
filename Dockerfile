@@ -14,6 +14,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # Build-tijd: de meta-robots-tag wordt in de statische pagina gebakken.
 ARG SITE_INDEXABLE=false
 ENV SITE_INDEXABLE=${SITE_INDEXABLE}
+# Build-tijd: het absolute adres van de deelafbeelding wordt in de statische pagina gebakken.
+ARG SITE_URL=
+ENV SITE_URL=${SITE_URL}
 RUN npm run build
 
 FROM node:${NODE_VERSION} AS runner

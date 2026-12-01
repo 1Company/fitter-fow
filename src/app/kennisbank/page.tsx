@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { artikelen } from "@/kennisbank/register";
 
+const titel = "Kennisbank · FITTER. op de Werkvloer";
+const beschrijving =
+  "Wat onderzoek zegt over voeding, energie en gezond ouder worden op het werk. Met bronnen, eerlijk over wat nog onzeker is, en per artikel één kleine stap om te proberen.";
+
 export const metadata: Metadata = {
-  title: "Kennisbank · FITTER. op de Werkvloer",
-  description:
-    "Wat onderzoek zegt over voeding, energie en gezond ouder worden op het werk. Met bronnen, eerlijk over wat nog onzeker is, en per artikel één kleine stap om te proberen.",
+  title: titel,
+  description: beschrijving,
+  // openGraph van een pagina vervangt dat van de root in zijn geheel, dus siteName en locale opnieuw.
+  openGraph: { type: "website", siteName: "FITTER. op de Werkvloer", locale: "nl_NL", url: "/kennisbank", title: titel, description: beschrijving },
 };
 
 export default function KennisbankOverzicht() {

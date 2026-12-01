@@ -4,11 +4,21 @@ import "./globals.css";
 // Tot de livegang niet indexeren. Zet SITE_INDEXABLE=true op productie.
 const indexable = process.env.SITE_INDEXABLE === "true";
 
+// Deelkaarten (WhatsApp, LinkedIn, X) hebben een absoluut adres voor de afbeelding nodig. SITE_URL wordt bij de build
+// meegegeven; zonder SITE_URL valt Next terug op localhost en ziet een deelkaart geen afbeelding.
+const siteUrl = process.env.SITE_URL;
+
+const titel = "FITTER. op de Werkvloer · Vitaliteitsprogramma voor werkgevers";
+const beschrijving =
+  "Meer energie, focus en veerkracht voor uw medewerkers. Een wetenschappelijk onderbouwd leefstijlprogramma met meetbare voortgang en gewoontes die blijven.";
+
 export const metadata: Metadata = {
-  title: "FITTER. op de Werkvloer · Vitaliteitsprogramma voor werkgevers",
-  description:
-    "Meer energie, focus en veerkracht voor uw medewerkers. Een wetenschappelijk onderbouwd leefstijlprogramma met meetbare voortgang en gewoontes die blijven.",
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  title: titel,
+  description: beschrijving,
   robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
+  openGraph: { type: "website", siteName: "FITTER. op de Werkvloer", locale: "nl_NL", url: "/", title: titel, description: beschrijving },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
