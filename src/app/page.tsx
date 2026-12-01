@@ -9,7 +9,7 @@ export default function Home() {
 <div style={{display:"flex",alignItems:"center",gap:"28px",flexWrap:"wrap"}}>
 <a href="#aanpak" style={{color:"#D3D9EC",textDecoration:"none",fontWeight:"500",fontSize:"15px"}}>Werkwijze</a>
 <a href="#thema" style={{color:"#D3D9EC",textDecoration:"none",fontWeight:"500",fontSize:"15px"}}>Thema's</a>
-<a href="#kennisbank" style={{color:"#D3D9EC",textDecoration:"none",fontWeight:"500",fontSize:"15px"}}>Kennisbank</a>
+<a href="/kennisbank" style={{color:"#D3D9EC",textDecoration:"none",fontWeight:"500",fontSize:"15px"}}>Kennisbank</a>
 <a href="#over" style={{color:"#D3D9EC",textDecoration:"none",fontWeight:"500",fontSize:"15px"}}>Over ons</a>
 <a className="cta" href="#contact" style={{background:"#C8FF4D",color:"#0A0F1E",textDecoration:"none",font:"700 15px Inter,system-ui,sans-serif",padding:"13px 22px",borderRadius:"999px",minHeight:"44px",boxSizing:"border-box",display:"inline-flex",alignItems:"center"}}>Plan een kennismaking</a>
 </div></nav></header>
@@ -235,7 +235,7 @@ export default function Home() {
 <footer style={{borderTop:"1px solid rgba(255,255,255,.07)",padding:"30px 32px"}}>
 <div style={{maxWidth:"1240px",margin:"0 auto",display:"flex",flexWrap:"wrap",gap:"16px",justifyContent:"space-between",fontSize:"14px",color:"#9AA4C2"}}>
 <span>© FITTER. op de Werkvloer</span>
-<div style={{display:"flex",gap:"22px",flexWrap:"wrap"}}><a href="#kennisbank" style={{color:"#C3CBE2"}}>Kennisbank</a><a href="#over" style={{color:"#C3CBE2"}}>LinkedIn</a><a href="#top" style={{color:"#C3CBE2"}}>Privacyverklaring</a></div>
+<div style={{display:"flex",gap:"22px",flexWrap:"wrap"}}><a href="/kennisbank" style={{color:"#C3CBE2"}}>Kennisbank</a><a href="https://www.linkedin.com/company/fitter-op-de-werkvloer" style={{color:"#C3CBE2"}} rel="noopener">LinkedIn</a><a href="#top" style={{color:"#C3CBE2"}}>Privacyverklaring</a></div>
 </div></footer>
 </div>
   );
