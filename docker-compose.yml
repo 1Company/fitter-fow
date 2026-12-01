@@ -1,0 +1,12 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        SITE_INDEXABLE: ${SITE_INDEXABLE:-false}
+    restart: unless-stopped
+    labels:
+      deploylane.role: web
+    environment:
+      # Zet op "true" zodra de site op fitteropdewerkvloer.nl live gaat.
+      SITE_INDEXABLE: ${SITE_INDEXABLE:-false}

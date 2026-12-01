@@ -1,0 +1,16 @@
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #0A0F1E; }
+a { color: #C8FF4D; }
+a:hover { color: #E4FF9E; }
+@keyframes spin { from { transform: rotateX(-20deg) rotateY(0deg); } to { transform: rotateX(-20deg) rotateY(360deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes pulse { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.07); } }
+@keyframes drift { from { background-position: 0 0; } to { background-position: 64px 64px; } }
+.spin { animation: spin 24s linear infinite; }
+.float { animation: float 6s ease-in-out infinite; }
+.pulse { animation: pulse 4.5s ease-in-out infinite; }
+.drift { animation: drift 9s linear infinite; }
+.cta { transition: transform .2s, box-shadow .2s; }
+.cta:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -12px rgba(200,255,77,.55); }
+@media (prefers-reduced-motion: reduce) { .spin, .float, .pulse, .drift { animation: none; } html { scroll-behavior: auto; } }
+@media (max-width: 760px) { .stage { transform: scale(.72); margin: -70px 0; } .hide-sm { display: none; } }
