@@ -13,4 +13,8 @@ a:hover { color: #E4FF9E; }
 .cta { transition: transform .2s, box-shadow .2s; }
 .cta:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -12px rgba(200,255,77,.55); }
 @media (prefers-reduced-motion: reduce) { .spin, .float, .pulse, .drift { animation: none; } html { scroll-behavior: auto; } }
+/* De bühne heeft alleen absoluut geplaatste kinderen; zonder flex:none krimpt hij in een smalle kolom,
+   worden de ringen ovaal en staat de bol (vaste positie) uit het midden. */
+.stage { flex: none; }
 @media (max-width: 760px) { .stage { transform: scale(.72); margin: -70px 0; } .hide-sm { display: none; } }
+@media (max-width: 400px) { .stage { transform: scale(.64); margin: -86px 0; } }
