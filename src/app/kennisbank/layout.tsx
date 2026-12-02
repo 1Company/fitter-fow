@@ -5,7 +5,7 @@ import Kennismaken from "@/components/Kennismaken";
 
 export default function KennisbankLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div style={{ background: "#0A0F1E", color: "#EEF2FF", fontFamily: "Inter,system-ui,sans-serif", overflow: "hidden" }}>
+    <div style={{ background: "var(--c-bg)", color: "var(--c-tekst)", fontFamily: "Inter,system-ui,sans-serif", overflow: "hidden" }}>
       <SiteKop actief="kennisbank" />
       <main>
         {children}

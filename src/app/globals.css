@@ -1,7 +1,194 @@
+/* Kleuren per rol. De standaard is de FOW-demo (donker); THEMA=fitterforlife zet data-thema op <html> en
+   schakelt naar het lichte palet van fitterforlife.nl. Nieuwe kleuren altijd hier als rol toevoegen, in beide thema's. */
+:root {
+  --c-bg: #0A0F1E;
+  --c-kop: #FFFFFF;
+  --c-tekst: #EEF2FF;
+  --c-tekst-2: #C3CBE2;
+  --c-nav: #D3D9EC;
+  --c-tekst-3: #9AA4C2;
+  --c-tekst-zacht: #B4BDD6;
+  --c-inkt: #0A0F1E;
+  --c-op-donker: #FFFFFF;
+  --c-knop-donker: #0A0F1E;
+  --c-accent: #C8FF4D;
+  --c-accent-tekst: #C8FF4D;
+  --c-punt: #C8FF4D;
+  --c-label: #8EA6FF;
+  --c-link: #C8FF4D;
+  --c-link-hover: #E4FF9E;
+  --c-cta-gloed: rgba(200,255,77,.55);
+  --c-lijn-1: rgba(255,255,255,.07);
+  --c-lijn-2: rgba(255,255,255,.08);
+  --c-lijn-3: rgba(255,255,255,.2);
+
+  /* Hero: raster, badge, bol met ringen, zwevende labels */
+  --c-raster: rgba(142,166,255,.07);
+  --c-badge-rand: rgba(200,255,77,.4);
+  --c-gloed: rgba(200,255,77,.16);
+  --c-ring-1: #C8FF4D;
+  --c-ring-2: #8EA6FF;
+  --c-ring-3: rgba(255,255,255,.25);
+  --c-bol: radial-gradient(circle at 34% 28%,#F6FFE0 0%,#C8FF4D 32%,#5E8A10 78%,#2D4406 100%);
+  --c-bol-schaduw: 0 0 90px rgba(200,255,77,.5),inset -18px -22px 40px rgba(0,0,0,.35);
+  --c-glas: rgba(18,25,51,.78);
+  --c-lijn-glas: rgba(255,255,255,.14);
+
+  /* Themakaarten */
+  --c-kaart-vlak: linear-gradient(160deg,#16204A,#0F1633);
+  --c-kaart-rand: rgba(255,255,255,.1);
+  --c-kaart-schaduw: rgba(0,0,0,.8);
+  --c-kaart-gloed: rgba(200,255,77,.06);
+  --c-kaart-accent: #C8FF4D;
+  --c-kaart-link: #C8FF4D;
+  --c-kaart-hover-rand: rgba(200,255,77,.5);
+
+  /* Lichte secties (Herkenbaar, Voor werkgevers) */
+  --c-licht-bg: #F3F5FB;
+  --c-licht-kaart: #FFFFFF;
+  --c-licht-rand: #DDE2F0;
+  --c-licht-rand-2: #E3E7F3;
+  --c-licht-accent: #3B55D9;
+  --c-licht-accent-hover: #1E35A8;
+  --c-licht-balk: #5B7BFF;
+  --c-licht-balk-2: #C9D0E6;
+  --c-licht-tekst-2: #4A5270;
+  --c-licht-tekst-3: #2A3150;
+  --c-licht-tekst-4: #5A627E;
+
+  /* Grafiekkaart in Herkenbaar */
+  --c-grafiek-bg: #0A0F1E;
+  --c-grafiek-raster: rgba(255,255,255,.08);
+  --c-grafiek-1: #C8FF4D;
+  --c-grafiek-2: #8EA6FF;
+  --c-grafiek-tekst: #C3CBE2;
+  --c-grafiek-gedempt: #9AA4C2;
+
+  /* Aanpak: oplopende tegels */
+  --c-trap-1: #E9FFB8;
+  --c-trap-2: #DBFF8A;
+  --c-trap-3: #D2FF6A;
+  --c-trap-schaduw: #7FA81E;
+  --c-diep: rgba(0,0,0,.55);
+
+  /* Paneel "12 weken" */
+  --c-paneel-vlak: linear-gradient(150deg,#141C40,#0E1430);
+  --c-paneel-rand: rgba(255,255,255,.08);
+  --c-paneel-kop: #FFFFFF;
+  --c-paneel-tekst: #C3CBE2;
+  --c-paneel-gedempt: #9AA4C2;
+  --c-paneel-label: #C8FF4D;
+  --c-balk: linear-gradient(180deg,#C8FF4D,#9BD62E);
+  --c-balk-schaduw: #5E7F14;
+
+  /* Kennisbank: papier en kaders */
+  --c-papier: #F3F5FB;
+  --c-papier-tekst: #1B2135;
+  --c-papier-kop: #0A0F1E;
+  --c-papier-rand: #D9DEEC;
+  --c-markering: #E4FF9E;
+  --c-kort-bg: #0A0F1E;
+  --c-kort-tekst: #EEF2FF;
+  --c-kort-tekst-2: #D3D9EC;
+  --c-kort-kop: #FFFFFF;
+  --c-kort-label: #C8FF4D;
+  --c-kort-bullet: #C8FF4D;
+}
+
+/* fitterforlife.nl: crème, zwart, lichtblauw #85B0DC, donkerblauw #406997, zalm #FFA891, perzik #F8DECF.
+   Zalm is te licht voor tekst op crème; accenttekst is daarom donkerblauw. */
+:root[data-thema="fitterforlife"] {
+  --c-bg: #FFF6F1;
+  --c-kop: #111111;
+  --c-tekst: #1A1A1A;
+  --c-tekst-2: #333333;
+  --c-nav: #1A1A1A;
+  --c-tekst-3: #5C5C5C;
+  --c-tekst-zacht: #2E3A46;
+  --c-inkt: #000000;
+  --c-op-donker: #FFFFFF;
+  --c-knop-donker: #000000;
+  --c-accent: #FFA891;
+  --c-accent-tekst: #406997;
+  --c-punt: #FFA891;
+  --c-label: #406997;
+  --c-link: #406997;
+  --c-link-hover: #2E4F75;
+  --c-cta-gloed: rgba(255,168,145,.6);
+  --c-lijn-1: rgba(0,0,0,.08);
+  --c-lijn-2: rgba(0,0,0,.09);
+  --c-lijn-3: rgba(0,0,0,.22);
+
+  --c-raster: rgba(64,105,151,.09);
+  --c-badge-rand: rgba(64,105,151,.35);
+  --c-gloed: rgba(255,168,145,.30);
+  --c-ring-1: #FFA891;
+  --c-ring-2: #85B0DC;
+  --c-ring-3: rgba(64,105,151,.25);
+  --c-bol: radial-gradient(circle at 34% 28%,#FFF4EF 0%,#FFA891 32%,#D97A5F 78%,#8F4430 100%);
+  --c-bol-schaduw: 0 0 90px rgba(255,168,145,.55),inset -18px -22px 40px rgba(0,0,0,.25);
+  --c-glas: rgba(255,255,255,.88);
+  --c-lijn-glas: rgba(64,105,151,.18);
+
+  --c-kaart-vlak: linear-gradient(160deg,#9BBEE3,#85B0DC);
+  --c-kaart-rand: rgba(64,105,151,.25);
+  --c-kaart-schaduw: rgba(64,105,151,.45);
+  --c-kaart-gloed: rgba(255,255,255,.25);
+  --c-kaart-accent: #406997;
+  --c-kaart-link: #11223A;
+  --c-kaart-hover-rand: rgba(64,105,151,.6);
+
+  --c-licht-bg: #F8DECF;
+  --c-licht-kaart: #FFFFFF;
+  --c-licht-rand: #F0CBB6;
+  --c-licht-rand-2: #F0CBB6;
+  --c-licht-accent: #406997;
+  --c-licht-accent-hover: #2E4F75;
+  --c-licht-balk: #406997;
+  --c-licht-balk-2: #F8DECF;
+  --c-licht-tekst-2: #3A3A3A;
+  --c-licht-tekst-3: #1A1A1A;
+  --c-licht-tekst-4: #555555;
+
+  --c-grafiek-bg: #406997;
+  --c-grafiek-raster: rgba(255,255,255,.18);
+  --c-grafiek-1: #FFA891;
+  --c-grafiek-2: #D6E5F4;
+  --c-grafiek-tekst: #EEF3F9;
+  --c-grafiek-gedempt: #D3E1EF;
+
+  --c-trap-1: #FFE6DE;
+  --c-trap-2: #FFD3C6;
+  --c-trap-3: #FFBEAC;
+  --c-trap-schaduw: #D9836B;
+  --c-diep: rgba(64,105,151,.28);
+
+  --c-paneel-vlak: linear-gradient(150deg,#4A76A6,#406997);
+  --c-paneel-rand: rgba(255,255,255,.15);
+  --c-paneel-kop: #FFFFFF;
+  --c-paneel-tekst: #E7EEF6;
+  --c-paneel-gedempt: #D3E1EF;
+  --c-paneel-label: #F8DECF;
+  --c-balk: linear-gradient(180deg,#FFA891,#F2876A);
+  --c-balk-schaduw: #B5583F;
+
+  --c-papier: #FFFFFF;
+  --c-papier-tekst: #1A1A1A;
+  --c-papier-kop: #000000;
+  --c-papier-rand: #EADBD2;
+  --c-markering: #F8DECF;
+  --c-kort-bg: #406997;
+  --c-kort-tekst: #FFFFFF;
+  --c-kort-tekst-2: #EEF3F9;
+  --c-kort-kop: #FFFFFF;
+  --c-kort-label: #F8DECF;
+  --c-kort-bullet: #FFA891;
+}
+
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #0A0F1E; }
-a { color: #C8FF4D; }
-a:hover { color: #E4FF9E; }
+body { margin: 0; background: var(--c-bg); }
+a { color: var(--c-link); }
+a:hover { color: var(--c-link-hover); }
 @keyframes spin { from { transform: rotateX(-20deg) rotateY(0deg); } to { transform: rotateX(-20deg) rotateY(360deg); } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes pulse { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.07); } }
@@ -11,7 +198,7 @@ a:hover { color: #E4FF9E; }
 .pulse { animation: pulse 4.5s ease-in-out infinite; }
 .drift { animation: drift 9s linear infinite; }
 .cta { transition: transform .2s, box-shadow .2s; }
-.cta:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -12px rgba(200,255,77,.55); }
+.cta:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -12px var(--c-cta-gloed); }
 @media (prefers-reduced-motion: reduce) { .spin, .float, .pulse, .drift { animation: none; } html { scroll-behavior: auto; } }
 /* De bühne heeft alleen absoluut geplaatste kinderen; zonder flex:none krimpt hij in een smalle kolom,
    worden de ringen ovaal en staat de bol (vaste positie) uit het midden. */

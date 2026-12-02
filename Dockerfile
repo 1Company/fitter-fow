@@ -17,6 +17,9 @@ ENV SITE_INDEXABLE=${SITE_INDEXABLE}
 # Build-tijd: het absolute adres van de deelafbeelding wordt in de statische pagina gebakken.
 ARG SITE_URL=
 ENV SITE_URL=${SITE_URL}
+# Build-tijd: kleurthema (leeg = FOW-demo, "fitterforlife" = licht palet van fitterforlife.nl).
+ARG THEMA=
+ENV THEMA=${THEMA}
 RUN npm run build
 
 FROM node:${NODE_VERSION} AS runner

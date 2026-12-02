@@ -8,6 +8,9 @@ const indexable = process.env.SITE_INDEXABLE === "true";
 // meegegeven; zonder SITE_URL valt Next terug op localhost en ziet een deelkaart geen afbeelding.
 const siteUrl = process.env.SITE_URL;
 
+// Kleurthema, bij de build gekozen (zie globals.css). Alles behalve "fitterforlife" is de FOW-demo.
+const thema = process.env.THEMA === "fitterforlife" ? "fitterforlife" : "fow";
+
 const titel = "FITTER. op de Werkvloer · Vitaliteitsprogramma voor werkgevers";
 const beschrijving =
   "Meer energie, focus en veerkracht voor uw medewerkers. Een wetenschappelijk onderbouwd leefstijlprogramma met meetbare voortgang en gewoontes die blijven.";
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="nl">
+    <html lang="nl" data-thema={thema}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />

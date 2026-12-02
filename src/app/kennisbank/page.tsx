@@ -19,7 +19,7 @@ export default function KennisbankOverzicht() {
         <div className="kb-kop-binnen">
           <span className="kb-kruimel">Kennisbank</span>
           <h1>
-            Wat werkt, en <span style={{ color: "#C8FF4D" }}>waarom.</span>
+            Wat werkt, en <span style={{ color: "var(--c-accent-tekst)" }}>waarom.</span>
           </h1>
           <p className="kb-intro">
             Geen hypes en geen wondermiddelen. Per onderwerp wat onderzoek laat zien, waar het nog onzeker is, en één kleine stap die je deze week kunt

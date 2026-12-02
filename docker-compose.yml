@@ -5,6 +5,7 @@ services:
       args:
         SITE_INDEXABLE: ${SITE_INDEXABLE:-false}
         SITE_URL: ${SITE_URL:-}
+        THEMA: ${THEMA:-}
     restart: unless-stopped
     labels:
       deploylane.role: web
